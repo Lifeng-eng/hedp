@@ -1,31 +1,44 @@
 server:
   port: 8081
+
 spring:
   application:
     name: hmdp
+
+  # 1. 数据库配置
   datasource:
+    # 注意：MySQL 8.0+ 推荐使用 com.mysql.cj.jdbc.Driver
+    driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/hmdp?useUnicode=true&characterEncoding=utf8&useSSL=true&serverTimezone=UTC
     username: D42GSLfbJRnARmv.root
     password: 1ML8wfzncQU0PlEC
-    driver-class-name: com.mysql.jdbc.Driver
-  redis:
-    # 对应 Endpoint: desired-walleye-82050.upstash.io
-    host: desired-walleye-82050.upstash.io
-    # 对应 Port
-    port: 6379
-    # 对应你的 Token (密码)
-    password: gQAAAAAAAUCCAAIncDE3NTY0NWYyY2M4N2Y0ZTAyOTg1ZGUzYmI1NWFhYTU4ZXAxODIwNTA
-    ssl: true
-       # 某些版本需要，通常直接设 enabled 即可
 
-    lettuce:
-      pool:
-        max-active: 8  # 连接池最大连接数
-        max-wait: -1ms # 连接池最大阻塞等待时间
+  # 2. Redis 配置 (Spring Boot 3.x 必须放在 data 节点下)
+  data:
+    redis:
+      host: desired-walleye-82050.upstash.io
+      port: 6379
+      password: gQAAAAAAAUCCAAIncDE3NTY0NWYyY2M4N2Y0ZTAyOTg1ZGUzYmI1NWFhYTU4ZXAxODIwNTA
+      # 3.x 标准的 SSL 开启方式
+      ssl:
+        enabled: true
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+
+  # 3. Jackson 配置
   Jackson:
-    default-property-inclusion: non_null # JSON处理时忽略非空字段
+    default-property-inclusion: non_null
+
+# 4. MyBatis-Plus 配置
 mybatis-plus:
-  type-aliases-package: com.hmdp.entity # 别名扫描包
+  type-aliases-package: com.hmdp.entity
+  configuration:
+    # 开启驼峰命名转换（数据库下划线 -> Java 驼峰）
+    map-underscore-to-camel-case: true
+
+# 5. 日志配置
 logging:
   level:
     com.hmdp: debug
