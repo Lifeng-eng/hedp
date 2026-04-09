@@ -1,0 +1,31 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: hmdp
+  datasource:
+    url: jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/hmdp?useUnicode=true&characterEncoding=utf8&useSSL=true&serverTimezone=UTC
+    username: D42GSLfbJRnARmv.root
+    password: 1ML8wfzncQU0PlEC
+    driver-class-name: com.mysql.jdbc.Driver
+  redis:
+    # 对应 Endpoint: desired-walleye-82050.upstash.io
+    host: desired-walleye-82050.upstash.io
+    # 对应 Port
+    port: 6379
+    # 对应你的 Token (密码)
+    password: gQAAAAAAAUCCAAIncDE3NTY0NWYyY2M4N2Y0ZTAyOTg1ZGUzYmI1NWFhYTU4ZXAxODIwNTA
+    ssl: true
+       # 某些版本需要，通常直接设 enabled 即可
+
+    lettuce:
+      pool:
+        max-active: 8  # 连接池最大连接数
+        max-wait: -1ms # 连接池最大阻塞等待时间
+  Jackson:
+    default-property-inclusion: non_null # JSON处理时忽略非空字段
+mybatis-plus:
+  type-aliases-package: com.hmdp.entity # 别名扫描包
+logging:
+  level:
+    com.hmdp: debug
